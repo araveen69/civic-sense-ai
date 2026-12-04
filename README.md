@@ -26,6 +26,8 @@ python app.py
 
 ## Deploy on Render
 
+The project pins Python 3.11 for compatibility with its current dependency versions.
+
 1. Push this project to a GitHub repository.
 2. In Render, choose **New +** → **Blueprint** and connect the repository. Render
    will read `render.yaml` and install the app.
