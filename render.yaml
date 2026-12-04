@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: civic-sense-ai
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -c "from app import init_db; init_db()" && gunicorn --bind 0.0.0.0:$PORT app:app
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

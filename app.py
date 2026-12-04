@@ -75,6 +75,12 @@ def normalize_status(status):
 
 def init_db():
     with app.app_context():
+        if app.config['APP_ENV'] == 'production' and not (
+                app.config['ADMIN_USERNAME'] and app.config['ADMIN_PASSWORD']):
+            raise RuntimeError(
+                'ADMIN_USERNAME and ADMIN_PASSWORD must be configured in production.'
+            )
+
         db.create_all()
         for report in Report.query.all():
             canonical_status = normalize_status(report.status)
@@ -90,10 +96,13 @@ def init_db():
                     report.latitude = latitude
                     report.longitude = longitude
         db.session.commit()
-        if not Admin.query.filter_by(username='admin').first():
+        admin_username = app.config['ADMIN_USERNAME']
+        admin_password = app.config['ADMIN_PASSWORD']
+        if admin_username and admin_password and not Admin.query.filter_by(
+                username=admin_username).first():
             admin = Admin(
-                username='admin',
-                password_hash=generate_password_hash('admin123'),
+                username=admin_username,
+                password_hash=generate_password_hash(admin_password),
                 department='General Municipal Office'
             )
             db.session.add(admin)
@@ -741,4 +750,4 @@ def api_reports_map():
 
 if __name__ == '__main__':
     init_db()
-    app.run(debug=True)
+    app.run(debug=app.config['APP_ENV'] != 'production')

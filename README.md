@@ -23,3 +23,17 @@ municipal department.
 pip install -r requirements.txt
 python app.py
 ```
+
+## Deploy on Render
+
+1. Push this project to a GitHub repository.
+2. In Render, choose **New +** → **Blueprint** and connect the repository. Render
+   will read `render.yaml` and install the app.
+3. When prompted, set `ADMIN_USERNAME` and a strong `ADMIN_PASSWORD`. Render
+   generates `SECRET_KEY` automatically.
+4. Deploy and open the public `onrender.com` URL shown on the service page.
+
+The included configuration uses SQLite and stores uploaded images on the service's
+local filesystem. Those files may be lost when a service is redeployed or its
+instance is replaced. Set up persistent database and image storage before relying
+on this deployment for real public submissions.
