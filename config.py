@@ -12,7 +12,11 @@ def get_database_uri():
     database_url = os.environ.get('DATABASE_URL')
     if database_url:
         if database_url.startswith('postgres://'):
-            return database_url.replace('postgres://', 'postgresql://', 1)
+            database_url = database_url.replace('postgres://', 'postgresql://', 1)
+        if database_url.startswith('postgresql://'):
+            return database_url.replace(
+                'postgresql://', 'postgresql+psycopg2://', 1
+            )
         return database_url
     if os.environ.get('APP_ENV', 'development').lower() == 'production':
         raise RuntimeError('DATABASE_URL must be configured in production.')

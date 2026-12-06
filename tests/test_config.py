@@ -17,7 +17,17 @@ class DatabaseConfigTests(unittest.TestCase):
         }, clear=True):
             self.assertEqual(
                 get_database_uri(),
-                'postgresql://user:password@host/database?sslmode=require',
+                'postgresql+psycopg2://user:password@host/database?sslmode=require',
+            )
+
+    def test_selects_installed_driver_for_postgresql_scheme(self):
+        with patch.dict(os.environ, {
+            'APP_ENV': 'production',
+            'DATABASE_URL': 'postgresql://user:password@host/database?sslmode=require',
+        }, clear=True):
+            self.assertEqual(
+                get_database_uri(),
+                'postgresql+psycopg2://user:password@host/database?sslmode=require',
             )
 
     def test_requires_database_url_in_production(self):
