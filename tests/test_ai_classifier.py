@@ -1,44 +1,53 @@
 import os
 import tempfile
 import unittest
-from unittest.mock import patch
+from types import SimpleNamespace
 
-import cv2
-import joblib
-import numpy as np
-from sklearn.ensemble import RandomForestClassifier
+import torch
+from PIL import Image
 
-from models import ai_classifier
+from models.ai_classifier import CATEGORY_PROMPTS, CivicAIClassifier
+
+
+class FakeProcessor:
+    def __init__(self):
+        self.prompts = None
+
+    def __call__(self, *, text, images, return_tensors, padding):
+        self.prompts = text
+        self.image = images
+        return {}
+
+
+class FakeModel:
+    def __init__(self, logits):
+        self.logits = logits
+
+    def __call__(self, **inputs):
+        return SimpleNamespace(
+            logits_per_image=torch.tensor([self.logits], dtype=torch.float32)
+        )
 
 
 class AIClassifierTests(unittest.TestCase):
-    def test_rebuilds_saved_model_with_incompatible_feature_count(self):
+    def test_predict_uses_local_image_and_returns_best_category(self):
+        logits = [0.0] * len(CATEGORY_PROMPTS)
+        logits[list(CATEGORY_PROMPTS).index('garbage')] = 5.0
+        classifier = CivicAIClassifier(model_name='test-model')
+        classifier.processor = FakeProcessor()
+        classifier.model = FakeModel(logits)
+        classifier._torch = torch
+
         with tempfile.TemporaryDirectory() as temp_dir:
-            model_path = os.path.join(temp_dir, 'civic_model.pkl')
-            stale_model = RandomForestClassifier(n_estimators=1, random_state=0)
-            stale_model.fit(np.zeros((2, 28)), [0, 1])
-            joblib.dump(stale_model, model_path)
+            image_path = os.path.join(temp_dir, 'issue.png')
+            Image.new('RGB', (24, 24), color='white').save(image_path)
 
-            classifier = ai_classifier.CivicAIClassifier.__new__(
-                ai_classifier.CivicAIClassifier
-            )
-            with patch.object(ai_classifier, 'MODEL_PATH', model_path):
-                classifier._load_or_train_model()
+            category, confidence = classifier.predict(image_path)
 
-                self.assertEqual(
-                    classifier.model.n_features_in_,
-                    ai_classifier.FEATURE_COUNT
-                )
-                self.assertEqual(
-                    joblib.load(model_path).n_features_in_,
-                    ai_classifier.FEATURE_COUNT
-                )
-
-                image_path = os.path.join(temp_dir, 'sample.png')
-                cv2.imwrite(image_path, np.zeros((24, 24, 3), dtype=np.uint8))
-                category, confidence = classifier.predict(image_path)
-                self.assertIn(category, ai_classifier.CATEGORIES)
-                self.assertGreaterEqual(confidence, 0)
+        self.assertEqual(category, 'garbage')
+        self.assertGreater(confidence, 90)
+        self.assertEqual(classifier.processor.prompts, list(CATEGORY_PROMPTS.values()))
+        self.assertEqual(classifier.processor.image.mode, 'RGB')
 
 
 if __name__ == '__main__':
