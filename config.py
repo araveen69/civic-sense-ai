@@ -7,10 +7,22 @@ SECRET_KEY = os.environ.get('SECRET_KEY')
 if IS_PRODUCTION and not SECRET_KEY:
     raise RuntimeError('SECRET_KEY must be configured in production.')
 
+
+def get_database_uri():
+    database_url = os.environ.get('DATABASE_URL')
+    if database_url:
+        if database_url.startswith('postgres://'):
+            return database_url.replace('postgres://', 'postgresql://', 1)
+        return database_url
+    if os.environ.get('APP_ENV', 'development').lower() == 'production':
+        raise RuntimeError('DATABASE_URL must be configured in production.')
+    return f'sqlite:///{os.path.join(BASE_DIR, "database.db")}'
+
+
 class Config:
     APP_ENV = 'production' if IS_PRODUCTION else 'development'
     SECRET_KEY = SECRET_KEY or 'development-only-secret-key'
-    SQLALCHEMY_DATABASE_URI = f'sqlite:///{os.path.join(BASE_DIR, "database.db")}'
+    SQLALCHEMY_DATABASE_URI = get_database_uri()
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     UPLOAD_FOLDER = os.path.join(BASE_DIR, 'static', 'uploads')
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB max upload

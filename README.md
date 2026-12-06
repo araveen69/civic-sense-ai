@@ -32,10 +32,15 @@ The project pins Python 3.11 for compatibility with its current dependency versi
 2. In Render, choose **New +** → **Blueprint** and connect the repository. Render
    will read `render.yaml` and install the app.
 3. When prompted, set `ADMIN_USERNAME` and a strong `ADMIN_PASSWORD`. Render
-   generates `SECRET_KEY` automatically.
+   generates `SECRET_KEY` automatically. Set `DATABASE_URL` to a PostgreSQL
+   connection string from a persistent database provider such as
+   [Neon](https://neon.tech/). Use its pooled connection string and keep the
+   connection string private.
 4. Deploy and open the public `onrender.com` URL shown on the service page.
 
-The included configuration uses SQLite and stores uploaded images on the service's
-local filesystem. Those files may be lost when a service is redeployed or its
-instance is replaced. Set up persistent database and image storage before relying
-on this deployment for real public submissions.
+In Render, set `DATABASE_URL` under the service's **Environment** settings, then
+choose **Manual Deploy** → **Deploy latest commit**. The app requires this variable
+in production rather than silently falling back to temporary SQLite storage.
+Existing reports in the old SQLite database are not automatically copied to the
+new database. Uploaded images still use the service's local filesystem and need
+separate persistent object storage.
