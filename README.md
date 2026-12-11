@@ -17,16 +17,6 @@ municipal department.
 - 🔐 Admin panel for status management
 - 📍 Tracking ID system for citizens
 
-## Local image classification
-
-Reports with **Let AI Decide** use the local, zero-shot CLIP image model
-(`openai/clip-vit-base-patch32`). The model is downloaded and cached on the first
-AI-classified report; set `CIVIC_CLIP_MODEL` to use another compatible CLIP model
-ID or local model directory. Uploaded report images are processed locally and
-are not sent to an inference API. Manual category selection does not require the
-model. The model uses CPU inference and needs several hundred megabytes of disk
-space and memory, so check the limits of your deployment host.
-
 ## Setup
 
 ```bash

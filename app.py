@@ -11,7 +11,7 @@ from sqlalchemy import or_
 
 from config import Config
 from models.db_models import db, Report, Admin, ActivityLog, Feedback
-from models.ai_classifier import ClassifierUnavailableError, classifier
+from models.ai_classifier import classifier
 from utils.image_processor import save_uploaded_image
 from utils.priority_engine import compute_priority
 from utils.auto_router import route_to_department, generate_tracking_id
@@ -369,24 +369,9 @@ def report_issue():
 
         full_image_path = os.path.join(Config.UPLOAD_FOLDER, os.path.basename(image_rel_path))
 
-        # --- CATEGORY CLASSIFICATION ---
-        if manual_category:
-            category = manual_category
-            confidence = 0.0
-        else:
-            try:
-                category, confidence = classifier.predict(full_image_path)
-            except ClassifierUnavailableError as error:
-                try:
-                    os.remove(full_image_path)
-                except OSError:
-                    app.logger.warning(
-                        'Unable to remove upload after AI classification failed: %s',
-                        full_image_path
-                    )
-                app.logger.exception('AI image classification is unavailable')
-                flash(str(error), 'danger')
-                return redirect(url_for('report_issue'))
+        # --- AI CLASSIFICATION ---
+        ai_category, confidence = classifier.predict(full_image_path)
+        category = manual_category if manual_category else ai_category
 
         # --- SEVERITY ANALYSIS ---
         severity_score = classifier.analyze_severity(full_image_path)
@@ -422,12 +407,7 @@ def report_issue():
         db.session.add(new_report)
         db.session.commit()
 
-        action = (
-            'Report created via AI classification'
-            if not manual_category
-            else 'Report created with manually selected category'
-        )
-        log = ActivityLog(report_id=new_report.id, action=action,
+        log = ActivityLog(report_id=new_report.id, action='Report created via AI classification',
                            performed_by=name)
         db.session.add(log)
         db.session.commit()
