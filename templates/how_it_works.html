@@ -1,0 +1,290 @@
+{% extends 'base.html' %}
+{% block title %}How it works - CivicSense AI{% endblock %}
+{% block content %}
+<div class="how-hero mb-5">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <span class="section-kicker">FROM REPORT TO ACTION</span>
+      <h1 id="how-it-works-heading" class="mt-2">How CivicSense works</h1>
+      <p class="mb-4">
+        Share a civic issue, and CivicSense helps organize it and route it to
+        the department responsible for its category.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('report_issue') }}" class="btn btn-warning fw-semibold">Report an issue</a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light">View the dashboard</a>
+      </div>
+    </div>
+    <div class="col-lg-4 d-none d-md-flex justify-content-center">
+      <div class="how-hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 96 96">
+          <path d="M48 84s28-25.4 28-48a28 28 0 1 0-56 0c0 22.6 28 48 28 48Z"/>
+          <path d="M38 40a10 10 0 1 1 17 7l-7 7-7-7a10 10 0 0 1-3-7Z"/>
+          <path d="m43 40 4 4 7-8"/>
+        </svg>
+        <span>Local reports. Clearer action.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="how-page-section" aria-labelledby="report-steps-heading">
+  <div class="section-heading">
+    <div>
+      <span class="section-kicker">A SIMPLE PROCESS</span>
+      <h2 id="report-steps-heading" class="h3">From photo to follow-up</h2>
+    </div>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-6 col-xl-3">
+      <article class="card how-step-card h-100">
+        <div class="how-step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+        </div>
+        <span class="how-step-label">STEP 1</span>
+        <h3>Submit a report</h3>
+        <p>
+          Add your contact details and a photo. Describe the issue and provide
+          an address if you know it; location is optional.
+        </p>
+      </article>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <article class="card how-step-card h-100">
+        <div class="how-step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+        </div>
+        <span class="how-step-label">STEP 2</span>
+        <h3>Choose a category</h3>
+        <p>
+          Pick a category, or leave “Let AI Decide” selected to have the image
+          model suggest one when you submit.
+        </p>
+      </article>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <article class="card how-step-card h-100">
+        <div class="how-step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h5a4 4 0 0 1 4 4v6a4 4 0 0 0 4 4"/></svg>
+        </div>
+        <span class="how-step-label">STEP 3</span>
+        <h3>Get routed</h3>
+        <p>
+          CivicSense estimates severity, checks for nearby duplicates when
+          coordinates are available, and routes by category.
+        </p>
+      </article>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <article class="card how-step-card h-100">
+        <div class="how-step-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/><path d="m16 4 1 2m3-1-2 2"/></svg>
+        </div>
+        <span class="how-step-label">STEP 4</span>
+        <h3>Track and support</h3>
+        <p>
+          Save your tracking ID to check recorded updates. You can also find
+          active reports on the dashboard and upvote them.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="how-page-section" aria-labelledby="report-categories-heading">
+  <div class="section-heading">
+    <div>
+      <span class="section-kicker">ISSUES THAT AFFECT YOUR NEIGHBORHOOD</span>
+      <h2 id="report-categories-heading" class="h3">What You Can Report</h2>
+      <p class="text-muted mb-3">Upload a photo of a local issue so it can be reviewed and routed.</p>
+    </div>
+  </div>
+  <div class="row g-3">
+    <div class="col-sm-6 col-lg-4">
+      <article class="card how-category-card h-100">
+        <div class="how-category-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 17h18M5 17l2-8h10l2 8M9 9l1-4h4l1 4"/><path d="M8 13h.01M16 13h.01"/></svg>
+        </div>
+        <div><h3>Potholes &amp; Road Damage</h3><p>Cracked pavement, sinkholes, or damaged signage.</p></div>
+      </article>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+      <article class="card how-category-card h-100">
+        <div class="how-category-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v13m0-13 3 3m-3-3L9 6"/><path d="M7 16h10l2 5H5l2-5Z"/><path d="m19 4 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z"/></svg>
+        </div>
+        <div><h3>Streetlights &amp; Power</h3><p>Broken streetlamps, exposed wires, or signal outages.</p></div>
+      </article>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+      <article class="card how-category-card h-100">
+        <div class="how-category-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16m-14 0 1 14h10l1-14M9 7V4h6v3m-4 4v6m4-6v6"/></svg>
+        </div>
+        <div><h3>Garbage &amp; Sanitation</h3><p>Illegal dumping, overflowing bins, or uncollected waste.</p></div>
+      </article>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+      <article class="card how-category-card h-100">
+        <div class="how-category-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12Z"/><path d="M8 16a4 4 0 0 0 4 3"/></svg>
+        </div>
+        <div><h3>Water &amp; Drainage</h3><p>Leaking pipes, clogged storm drains, or local flooding.</p></div>
+      </article>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+      <article class="card how-category-card h-100">
+        <div class="how-category-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21V10m0 4-5-4m5 7 5-5"/><path d="M12 3 9 8h6l-3-5Zm-5 7-3 5h6l-3-5Zm10 2-3 5h6l-3-5Z"/></svg>
+        </div>
+        <div><h3>Parks &amp; Trees</h3><p>Fallen branches, overgrown weeds, or damaged park equipment; choose “Other” if no category fits.</p></div>
+      </article>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+      <article class="card how-category-card h-100">
+        <div class="how-category-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.7 1.3-1.7 2.7m0 3h.01"/></svg>
+        </div>
+        <div><h3>Other Civic Issues</h3><p>Graffiti, noise hazards, or anything else; let AI suggest a category from your photo.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="how-page-section" aria-labelledby="ai-preview-heading">
+  <div class="section-heading">
+    <div>
+      <span class="section-kicker">A CLOSER LOOK</span>
+      <h2 id="ai-preview-heading" class="h3">AI in Action</h2>
+      <p class="text-muted mb-3">A sample of the information CivicSense organizes from a report.</p>
+    </div>
+  </div>
+  <div class="card ai-showcase">
+    <div class="row g-0">
+      <div class="col-lg-5">
+        <div class="ai-upload-panel h-100">
+          <div class="ai-upload-art" role="img" aria-label="Illustration of a pothole in a city street">
+            <svg viewBox="0 0 420 240" aria-hidden="true">
+              <rect width="420" height="240" rx="16" fill="#eaf1f8"/>
+              <path d="M0 128h420v112H0z" fill="#d9e5f1"/>
+              <path d="M0 174h420v66H0z" fill="#344c69"/>
+              <path d="M178 174h64l-12 30h-42l-10-10 10-20Z" fill="#172d4c"/>
+              <path d="m202 176-8 12 10 5-7 11m17-28 7 11-9 5 5 12" fill="none" stroke="#8395aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M0 212h420" stroke="#f8cc4a" stroke-width="5" stroke-dasharray="26 22"/>
+              <path d="M34 128V68h48v60m-42-45h36m-36 17h36m-36 17h36M338 128V48h46v80m-40-58h34m-34 18h34m-34 18h34" fill="#fff" stroke="#7894b4" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="210" cy="54" r="17" fill="#ffd166"/>
+              <path d="M197 54h26m-13-13v26" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="ai-sample-label">SAMPLE PHOTO UPLOAD</span>
+          <h3>Pothole on Main St.</h3>
+          <p class="text-muted mb-0">A resident uploads a photo of damaged pavement.</p>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="ai-results-panel">
+          <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+            <div>
+              <span class="section-kicker">AUTOMATED REPORT SUMMARY</span>
+              <h3 class="h5 mt-1 mb-0">Review before routing</h3>
+            </div>
+            <span class="ai-demo-pill">ILLUSTRATIVE</span>
+          </div>
+          <div class="ai-result-row">
+            <span>Detected Category</span>
+            <span class="badge rounded-pill text-bg-primary">Road Maintenance</span>
+          </div>
+          <div class="ai-result-row">
+            <span>Estimated Severity</span>
+            <span class="badge rounded-pill text-bg-warning">High Priority</span>
+          </div>
+          <div class="ai-result-row">
+            <span>Duplicate Check</span>
+            <span class="badge rounded-pill text-bg-success">No nearby unresolved reports found</span>
+          </div>
+          <div class="ai-result-row">
+            <span>Routed To</span>
+            <span class="badge rounded-pill text-bg-light">Public Works Department</span>
+          </div>
+          <p class="small text-muted mt-3 mb-0">
+            Illustrative sample output. Actual classification, duplicate checks,
+            and routing depend on each report’s details and category mapping.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-page-section" aria-labelledby="faq-heading">
+  <div class="section-heading">
+    <div>
+      <span class="section-kicker">GOOD TO KNOW</span>
+      <h2 id="faq-heading" class="h3">Frequently asked questions</h2>
+    </div>
+  </div>
+  <div class="accordion how-faq" id="howItWorksFaq">
+    <div class="accordion-item">
+      <h3 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqPrivacy" aria-expanded="false" aria-controls="faqPrivacy">
+          Are my contact details visible on the Public Dashboard?
+        </button>
+      </h3>
+      <div id="faqPrivacy" class="accordion-collapse collapse" data-bs-parent="#howItWorksFaq">
+        <div class="accordion-body">
+          No. Your personal contact details are not shown on the Public Dashboard.
+          Issue details such as its location, category, and status are public.
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <h3 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqDetails" aria-expanded="false" aria-controls="faqDetails">
+          What if I don’t know the exact address or category?
+        </button>
+      </h3>
+      <div id="faqDetails" class="accordion-collapse collapse" data-bs-parent="#howItWorksFaq">
+        <div class="accordion-body">
+          Location is optional. Leave “Let AI Decide” selected and the image
+          model will suggest a category from your uploaded photo.
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <h3 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqEmergency" aria-expanded="false" aria-controls="faqEmergency">
+          Should I use CivicSense for emergencies?
+        </button>
+      </h3>
+      <div id="faqEmergency" class="accordion-collapse collapse" data-bs-parent="#howItWorksFaq">
+        <div class="accordion-body">
+          No. For immediate life-safety emergencies, contact your local emergency
+          services directly.
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <h3 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqTracking" aria-expanded="false" aria-controls="faqTracking">
+          How do I track my report?
+        </button>
+      </h3>
+      <div id="faqTracking" class="accordion-collapse collapse" data-bs-parent="#howItWorksFaq">
+        <div class="accordion-body">
+          Save the tracking ID shown after you submit. You can also find reports
+          and upvote active issues on the Public Dashboard.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<p class="small text-muted mt-4 mb-0">
+  Category and priority are automated estimates and may be imperfect. They do
+  not guarantee how quickly a department will respond.
+</p>
+{% endblock %}

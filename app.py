@@ -307,6 +307,16 @@ def index():
                            community_reports=community_reports)
 
 
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+
+@app.route('/how-it-works')
+def how_it_works():
+    return render_template('how_it_works.html')
+
+
 @app.route('/feedback', methods=['GET', 'POST'])
 def submit_feedback():
     categories = ('Suggestion', 'Bug report', 'General')
@@ -753,6 +763,8 @@ def api_reports_map():
     reports = []
     for report in filtered_report_query(request.args).order_by(Report.created_at.desc()).all():
         data = report.to_dict()
+        for private_field in ('reporter_name', 'reporter_email', 'reporter_phone'):
+            data.pop(private_field, None)
         latitude = report.latitude
         longitude = report.longitude
         if latitude is None or longitude is None:

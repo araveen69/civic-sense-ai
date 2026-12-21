@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% block title %}About - CivicSense AI{% endblock %}
+{% block content %}
+<section class="about-hero mb-5" aria-labelledby="about-heading">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-9">
+      <span class="about-eyebrow">OUR MISSION</span>
+      <h1 id="about-heading">Turning everyday observations into faster civic action</h1>
+      <p class="about-hero-copy">
+        CivicSense AI bridges the gap between residents and local departments—making it
+        effortless to report neighborhood issues and helping communities prioritize
+        what matters most.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('report_issue') }}" class="btn about-primary-btn">Report an issue</a>
+        <a href="{{ url_for('dashboard') }}" class="btn about-secondary-btn">Explore Public Dashboard</a>
+      </div>
+    </div>
+    <div class="col-lg-3 d-none d-lg-flex justify-content-center">
+      <div class="about-hero-art" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <path d="M60 106S94 75 94 45a34 34 0 1 0-68 0c0 30 34 61 34 61Z"/>
+          <path d="M46 47a14 14 0 1 1 24 10L60 67 50 57a14 14 0 0 1-4-10Z"/>
+          <path d="m53 47 5 5 10-11"/>
+        </svg>
+        <span>Resident voices<br>to local action</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section mb-5" aria-labelledby="about-why-heading">
+  <div class="about-section-heading">
+    <span class="about-eyebrow">THE NEED</span>
+    <h2 id="about-why-heading">Why We Built CivicSense AI</h2>
+    <p>Reporting a neighborhood issue should be straightforward—and communities should be able to follow what happens next.</p>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <article class="about-comparison-card h-100">
+        <div class="about-card-heading">
+          <span class="about-card-icon friction-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01"/><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/></svg>
+          </span>
+          <div>
+            <span class="about-card-kicker">THE CHALLENGE</span>
+            <h3>The Traditional Friction</h3>
+          </div>
+        </div>
+        <ul class="about-point-list friction-list">
+          <li>Confusing forms make it hard to know what details to provide.</li>
+          <li>Residents may not know which department handles an issue.</li>
+          <li>Unclear reporting can lead to duplicate submissions.</li>
+          <li>After submitting, there may be little visibility into progress.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="col-lg-6">
+      <article class="about-comparison-card solution-card h-100">
+        <div class="about-card-heading">
+          <span class="about-card-icon solution-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><path d="M12 22a10 10 0 1 0-10-10 10 10 0 0 0 10 10Z"/></svg>
+          </span>
+          <div>
+            <span class="about-card-kicker">OUR APPROACH</span>
+            <h3>The CivicSense Approach</h3>
+          </div>
+        </div>
+        <ul class="about-point-list solution-list">
+          <li>Photo-based AI helps suggest a category for a report.</li>
+          <li>Severity estimates help organize issues for attention.</li>
+          <li>Nearby unresolved reports can be detected when location is available.</li>
+          <li>Tracking and community upvotes make report activity easier to follow.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about-section mb-5" aria-labelledby="about-pillars-heading">
+  <div class="about-section-heading">
+    <span class="about-eyebrow">BUILT FOR CIVIC PARTICIPATION</span>
+    <h2 id="about-pillars-heading">What Makes CivicSense Different</h2>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-6 col-xl-3">
+      <article class="about-pillar-card h-100">
+        <span class="about-pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+        </span>
+        <h3>AI-Assisted Categorization</h3>
+        <p>Upload a photo and let the image model identify a category and estimate severity automatically.</p>
+      </article>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <article class="about-pillar-card h-100">
+        <span class="about-pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h5a4 4 0 0 1 4 4v6a4 4 0 0 0 4 4"/></svg>
+        </span>
+        <h3>Smart Department Routing</h3>
+        <p>Reports are routed by category, with nearby unresolved duplicates checked when coordinates are available.</p>
+      </article>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <article class="about-pillar-card h-100">
+        <span class="about-pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 10v10H3V10h4zm0 9h10l3-8V9h-7l1-5-4 1-3 5"/></svg>
+        </span>
+        <h3>Community-Driven Priority</h3>
+        <p>Neighbors can view active reports on the Public Dashboard and upvote issues affecting their area.</p>
+      </article>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <article class="about-pillar-card h-100">
+        <span class="about-pillar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3.5-.7L4 20l1.2-3.6A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+        </span>
+        <h3>Built-In Civic Guidance</h3>
+        <p>Residents can use the interactive <em>Ask Civic AI</em> assistant anytime for quick reporting help.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about-transparency-card" aria-label="Transparency and project background">
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <span class="about-eyebrow">TRUST &amp; TRANSPARENCY</span>
+      <h2>Responsible AI &amp; Privacy</h2>
+      <p>
+        Your personal contact details are kept private and are never shown on the
+        Public Dashboard. AI severity scores are decision-support tools designed
+        to assist human teams—not replace their judgment.
+      </p>
+    </div>
+    <div class="col-lg-6 about-project-column">
+      <span class="about-eyebrow">ABOUT THE PROJECT</span>
+      <h2>Built with communities in mind</h2>
+      <p>
+        CivicSense AI is a civic-technology initiative built to empower cleaner,
+        safer, and more responsive neighborhoods.
+      </p>
+      <a href="{{ url_for('submit_feedback') }}" class="about-feedback-link">Share your feedback <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+{% endblock %}
