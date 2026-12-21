@@ -70,6 +70,30 @@ class PublicDashboardTests(unittest.TestCase):
         })
         self.assertEqual(query.filter.call_count, 2)
 
+    def test_public_map_api_does_not_expose_reporter_contact_details(self):
+        report = SimpleNamespace(
+            to_dict=lambda: {
+                'tracking_id': 'CS-123',
+                'reporter_name': 'Private Name',
+                'reporter_email': 'private@example.com',
+                'reporter_phone': '555-0100',
+            },
+            latitude=12.9716,
+            longitude=77.5946,
+        )
+        query = MagicMock()
+        query.order_by.return_value.all.return_value = [report]
+
+        with app.app_context(), patch.object(Report, 'query', query):
+            response = self.client.get('/api/reports/map')
+
+        self.assertEqual(response.status_code, 200)
+        public_report = response.get_json()['reports'][0]
+        self.assertEqual(public_report['tracking_id'], 'CS-123')
+        self.assertNotIn('reporter_name', public_report)
+        self.assertNotIn('reporter_email', public_report)
+        self.assertNotIn('reporter_phone', public_report)
+
 
 if __name__ == '__main__':
     unittest.main()

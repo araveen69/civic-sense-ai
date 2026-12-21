@@ -25,6 +25,8 @@
     <div class="collapse navbar-collapse" id="nav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Home</a></li>
+        <li class="nav-item"><a class="nav-link {% if request.endpoint == 'about' %}active{% endif %}" href="{{ url_for('about') }}">About</a></li>
+        <li class="nav-item"><a class="nav-link {% if request.endpoint == 'how_it_works' %}active{% endif %}" href="{{ url_for('how_it_works') }}">How it works</a></li>
         <li class="nav-item"><a class="nav-link {% if request.endpoint == 'report_issue' %}active{% endif %}" href="{{ url_for('report_issue') }}">Report Issue</a></li>
         <li class="nav-item"><a class="nav-link {% if request.endpoint == 'submit_feedback' %}active{% endif %}" href="{{ url_for('submit_feedback') }}">Feedback</a></li>
         <li class="nav-item"><a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">Public Dashboard</a></li>
